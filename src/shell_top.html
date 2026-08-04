@@ -1,0 +1,191 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TOEIC Coach">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%231a6e5c' width='192' height='192'/><text x='50%' y='50%' font-size='120' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='middle'>🎯</text></svg>">
+<title>TOEIC Coach — Ton anglais chaque jour</title>
+<style>
+:root{
+  --bg:#F6F7F4; --surface:#FFFFFF; --ink:#1B2430; --ink-soft:#5A6472; --line:#E3E6E0;
+  --accent:#0E7C6B; --accent-ink:#FFFFFF; --accent-soft:#E3F1EE;
+  --hl:#FFE38A; --good:#1B9E4B; --good-soft:#E4F4E9; --bad:#D64545; --bad-soft:#FBEAEA;
+  --radius:14px; --shadow:0 1px 3px rgba(27,36,48,.07),0 4px 14px rgba(27,36,48,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12161C; --surface:#1B222C; --ink:#E8ECF1; --ink-soft:#98A2B0; --line:#2A3340;
+    --accent:#2BC5A8; --accent-ink:#0C1310; --accent-soft:#173129;
+    --hl:#8A6D1F; --good:#3DBE6C; --good-soft:#16301F; --bad:#E06C6C; --bad-soft:#331B1B;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12161C; --surface:#1B222C; --ink:#E8ECF1; --ink-soft:#98A2B0; --line:#2A3340;
+  --accent:#2BC5A8; --accent-ink:#0C1310; --accent-soft:#173129;
+  --hl:#8A6D1F; --good:#3DBE6C; --good-soft:#16301F; --bad:#E06C6C; --bad-soft:#331B1B;
+  --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+:root[data-theme="light"]{
+  --bg:#F6F7F4; --surface:#FFFFFF; --ink:#1B2430; --ink-soft:#5A6472; --line:#E3E6E0;
+  --accent:#0E7C6B; --accent-ink:#FFFFFF; --accent-soft:#E3F1EE;
+  --hl:#FFE38A; --good:#1B9E4B; --good-soft:#E4F4E9; --bad:#D64545; --bad-soft:#FBEAEA;
+  --shadow:0 1px 3px rgba(27,36,48,.07),0 4px 14px rgba(27,36,48,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Avenir Next",Avenir,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-size:16px; line-height:1.55;
+  padding-bottom:76px;
+}
+.wrap{max-width:660px;margin:0 auto;padding:0 16px}
+header.top{padding:18px 0 4px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand h1{font-size:1.35rem;font-weight:700;margin:0;letter-spacing:-.01em;white-space:nowrap}
+.brand h1 .hl{background:linear-gradient(transparent 55%,var(--hl) 55%);padding:0 2px}
+.brand .sub{color:var(--ink-soft);font-size:.85rem}
+main{padding:10px 0 30px}
+h2{font-size:1.15rem;margin:22px 0 10px;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:1rem;margin:16px 0 8px}
+p{margin:.4em 0}
+.muted{color:var(--ink-soft)}
+.small{font-size:.85rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:10px 0}
+.card.flat{box-shadow:none}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));gap:10px}
+@media(max-width:480px){.grid2{grid-template-columns:1fr}}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--accent);color:var(--accent-ink);border:none;border-radius:12px;
+  padding:12px 18px;font-size:1rem;font-weight:600;cursor:pointer;font-family:inherit;
+  transition:transform .06s ease, filter .15s;
+}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.btn.secondary{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.btn.good{background:var(--good);color:#fff}
+.btn.bad{background:var(--bad);color:#fff}
+.btn.wide{width:100%}
+.btn.sm{padding:8px 12px;font-size:.9rem;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:default}
+.pill{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:600;letter-spacing:.02em}
+.pill.warn{background:var(--bad-soft);color:var(--bad)}
+.progressbar{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.progressbar>div{height:100%;background:var(--accent);border-radius:999px;transition:width .3s ease}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat .n{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat .l{font-size:.78rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em}
+nav.tabs{
+  position:fixed;bottom:0;left:0;right:0;z-index:10;
+  background:var(--surface);border-top:1px solid var(--line);
+  display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+}
+nav.tabs button{
+  background:none;border:none;font-family:inherit;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:1px;
+  font-size:.68rem;color:var(--ink-soft);padding:4px 10px;border-radius:10px;font-weight:600;letter-spacing:.02em;
+}
+nav.tabs button .ic{font-size:1.25rem;line-height:1.2}
+nav.tabs button.active{color:var(--accent);background:var(--accent-soft)}
+nav.tabs button:focus-visible{outline:2px solid var(--accent)}
+.quiz-card{padding:22px 18px;text-align:center}
+.quiz-prompt{font-size:1.45rem;font-weight:700;letter-spacing:-.01em;margin:10px 0 4px;text-wrap:balance}
+.quiz-dir{font-size:.78rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.08em}
+.quiz-input{
+  width:100%;margin-top:14px;padding:12px 14px;font-size:1.05rem;font-family:inherit;
+  border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);
+}
+.quiz-input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+textarea.quiz-input{min-height:84px;resize:vertical}
+.answer-box{margin-top:14px;padding:12px 14px;border-radius:12px;text-align:left}
+.answer-box.ok{background:var(--good-soft);border:1px solid var(--good)}
+.answer-box.ko{background:var(--bad-soft);border:1px solid var(--bad)}
+.answer-box.neutral{background:var(--accent-soft);border:1px solid var(--accent)}
+.answer-box .big{font-size:1.15rem;font-weight:700}
+.note{margin-top:8px;padding:10px 12px;background:var(--bg);border-left:3px solid var(--hl);border-radius:0 8px 8px 0;font-size:.9rem;text-align:left}
+.choices{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.choices button{
+  text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--surface);color:var(--ink);font-family:inherit;font-size:1rem;cursor:pointer;
+}
+.choices button:hover{border-color:var(--accent)}
+.choices button:focus-visible{outline:2px solid var(--accent)}
+.choices button.correct{background:var(--good-soft);border-color:var(--good);font-weight:700}
+.choices button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.choices button:disabled{cursor:default;opacity:.9}
+.lesson-list button{
+  width:100%;text-align:left;padding:14px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);font-family:inherit;font-size:1rem;color:var(--ink);cursor:pointer;margin:5px 0;
+  display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow);
+}
+.lesson-list button:hover{border-color:var(--accent)}
+.lesson-list .arrow{color:var(--ink-soft)}
+ul.clean{padding-left:20px;margin:6px 0}
+ul.clean li{margin:5px 0}
+.mistake{background:var(--bad-soft);border-radius:8px;padding:8px 12px;margin:6px 0;font-size:.92rem}
+.example{padding:8px 12px;border-left:3px solid var(--accent);margin:6px 0;background:var(--bg);border-radius:0 8px 8px 0}
+.example .en{font-weight:600}
+.example .fr{color:var(--ink-soft);font-size:.9rem}
+.session-head{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px}
+.session-head .count{font-variant-numeric:tabular-nums;font-weight:700}
+.back{background:none;border:none;color:var(--accent);font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer;padding:6px 0}
+.done-banner{text-align:center;padding:30px 16px}
+.done-banner .emoji{font-size:2.6rem}
+.passage{white-space:pre-wrap;font-size:.94rem;line-height:1.6;background:var(--bg);border-left:3px solid var(--accent)}
+.trainrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.trainrow:last-child{border-bottom:none}
+details.part{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:8px 0;box-shadow:var(--shadow)}
+details.part summary{padding:12px 14px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+details.part .body{padding:0 14px 12px;border-top:1px solid var(--line)}
+.streak{display:flex;align-items:center;gap:6px;font-weight:700;font-variant-numeric:tabular-nums}
+.goalrow{display:flex;gap:8px;margin-top:8px}
+.goalrow button{flex:1;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;font-weight:600;cursor:pointer}
+.goalrow button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.form-sec{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.form-sec:first-child{margin-top:0;padding-top:0;border-top:none}
+.form-sec h4{margin:0 0 2px;font-size:.98rem}
+.form-sec .struct{margin:0 0 6px;color:var(--ink-soft);font-size:.88rem}
+.form-table-wrap{overflow-x:auto}
+table.form{width:100%;border-collapse:collapse;font-size:.9rem}
+table.form td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
+table.form td:first-child{font-weight:600;background:var(--bg)}
+.pill.time{font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
+.histnote{font-size:.78rem;color:var(--accent);font-weight:600}
+.capchip{display:inline-flex;align-items:center;gap:4px;background:var(--accent-soft);color:var(--accent);border:none;border-radius:999px;padding:4px 10px;font-size:.85rem;font-weight:600;margin:3px 4px 0 0;cursor:pointer;font-family:inherit}
+.capchip:hover{background:var(--bad-soft);color:var(--bad)}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>TOEIC <span class="hl">Coach</span></h1>
+      <span class="sub">ton anglais, chaque jour à 17h30</span>
+    </div>
+  </header>
+  <main id="view" aria-live="polite"></main>
+</div>
+
+<nav class="tabs" aria-label="Navigation">
+  <button data-tab="home"><span class="ic">🏠</span>Accueil</button>
+  <button data-tab="words"><span class="ic">🃏</span>Mots</button>
+  <button data-tab="sentences"><span class="ic">✍️</span>Phrases</button>
+  <button data-tab="verbs"><span class="ic">🔄</span>Verbes</button>
+  <button data-tab="grammar"><span class="ic">📖</span>Grammaire</button>
+  <button data-tab="toeic"><span class="ic">🎯</span>TOEIC</button>
+</nav>
+
+<script>
+// Enregistre le Service Worker pour fonctionner hors ligne
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js')
+    .then(reg => console.log('✓ Service Worker enregistré'))
+    .catch(err => console.log('Service Worker erreur:', err));
+}
+</script>

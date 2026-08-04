@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(artifact-design)",
+      "Skill(artifact-design:*)",
+      "Bash(cp \"/Users/abdelheidimsallem/Library/Containers/com.apple.Safari/Data/tmp/WebKitPDFs-0QbGBB/TOEIC Listening and Reading - 2023.pdf\" \"/private/tmp/claude-501/-Users-abdelheidimsallem-Desktop-anglais-TOIC/d7c02c21-c784-476d-ba46-eb8ad89526c4/scratchpad/toeic2023.pdf\" && ls -la \"/private/tmp/claude-501/-Users-abdelheidimsallem-Desktop-anglais-TOIC/d7c02c21-c784-476d-ba46-eb8ad89526c4/scratchpad/\")",
+      "Bash(mdfind -name \"TOEIC\")",
+      "Bash(ls \"/Users/abdelheidimsallem/Library/Containers/com.apple.Safari/Data/tmp/\" 2>&1 | head -5; ls ~/Downloads 2>/dev/null | grep -i -E \"toeic|2023\" ; echo \"---\"; find ~/Desktop ~/Downloads -iname \"*toeic*.pdf\" -o -iname \"*listening*.pdf\" 2>/dev/null | head)",
+      "WebSearch",
+      "Bash(python3 -c ' *)",
+      "Bash(python3 -)",
+      "WebFetch(domain:static.nytimes.com)",
+      "Bash(curl -sL --max-time 20 \"https://static.nytimes.com/email-content/NN_sample.html\" -o /private/tmp/claude-501/-Users-abdelheidimsallem-Desktop-anglais-TOIC/c7c95c64-b91f-4151-8c86-be71483f5d57/scratchpad/nn_sample.html)",
+      "Bash(mkdir -p ~/Library/LaunchAgents)",
+      "Bash(launchctl load *)",
+      "Bash(git init *)",
+      "Bash(git config *)",
+      "Bash(git add *)",
+      "Bash(git commit -m 'Initial commit: TOEIC Coach PWA with manifest and service worker *)"
+    ]
+  }
+}
